@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Learning Roadmap — Platform Security to AI Expert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f0e;
+    --bg2: #131615;
+    --bg3: #181c1a;
+    --surface: #1e2421;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8ede9;
+    --muted: #7a8f82;
+    --accent: #4ade9a;
+    --accent2: #a3f7cb;
+    --warn: #f0c060;
+    --coral: #f07060;
+    --blue: #60a0f0;
+    --purple: #a07af0;
+    --mono: 'DM Mono', monospace;
+    --serif: 'Fraunces', serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Grid background */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── HEADER ── */
+  header {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .label::before {
+    content: '';
+    display: inline-block; width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent2);
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-top: 24px;
+  }
+
+  .chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    color: var(--muted);
+    background: var(--surface);
+    letter-spacing: .06em;
+  }
+  .chip span { color: var(--accent); }
+
+  /* ── PROGRESS ── */
+  .progress-section {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .progress-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex; justify-content: space-between;
+  }
+
+  .progress-track {
+    height: 2px;
+    background: var(--surface);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 1px;
+    width: 0%;
+    transition: width .6s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ── PHASES ── */
+  .phases { padding: 40px 0 80px; display: flex; flex-direction: column; gap: 2px; }
+
+  .phase {
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    border-radius: 3px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .phase:hover { border-color: var(--border2); }
+  .phase.open { border-color: var(--border2); }
+
+  .phase-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 28px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s;
+  }
+  .phase-header:hover { background: var(--surface); }
+
+  .phase-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+
+  .phase-title-group { min-width: 0; }
+
+  .phase-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .phase-timeline {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: .06em;
+  }
+
+  .phase-toggle {
+    font-family: var(--mono);
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform .3s, color .2s;
+    line-height: 1;
+  }
+  .phase.open .phase-toggle { transform: rotate(45deg); color: var(--accent); }
+
+  .phase-body {
+    display: none;
+    padding: 0 28px 28px;
+    border-top: 1px solid var(--border);
+  }
+  .phase.open .phase-body { display: block; }
+
+  .phase-intro {
+    padding: 20px 0 24px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    border-bottom: 1px solid var(--border);
+    font-style: italic;
+  }
+
+  .section-head {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 24px 0 12px;
+  }
+
+  .goals-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .goal-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    color: var(--text);
+    background: var(--bg3);
+    letter-spacing: .04em;
+  }
+
+  /* Resources */
+  .resources { display: flex; flex-direction: column; gap: 8px; }
+
+  .resource {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 16px;
+    transition: border-color .15s;
+  }
+  .resource:hover { border-color: var(--border2); }
+
+  .resource-type {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+    align-self: start;
+    margin-top: 1px;
+  }
+  .type-yt    { background: rgba(240,96,96,.12); color: #f09090; border: 1px solid rgba(240,96,96,.2); }
+  .type-book  { background: rgba(240,192,96,.10); color: #e0b060; border: 1px solid rgba(240,192,96,.18); }
+  .type-course{ background: rgba(96,160,240,.10); color: #80b0f0; border: 1px solid rgba(96,160,240,.18); }
+  .type-site  { background: rgba(74,222,154,.10); color: #60c890; border: 1px solid rgba(74,222,154,.18); }
+  .type-paper { background: rgba(160,122,240,.10); color: #b090e0; border: 1px solid rgba(160,122,240,.18); }
+
+  .resource-info { min-width: 0; }
+
+  .resource-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .resource-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+
+  .resource-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: .04em;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .resource-link:hover { color: var(--accent2); }
+  .resource-link::after { content: '↗'; font-size: 10px; }
+
+  /* Checklist */
+  .checklist { display: flex; flex-direction: column; gap: 8px; }
+
+  .check-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    transition: background .15s, border-color .15s;
+  }
+  .check-row:hover { background: var(--surface); border-color: var(--border); }
+
+  .check-row input[type=checkbox] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    background: var(--bg3);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: background .15s, border-color .15s;
+    position: relative;
+  }
+  .check-row input[type=checkbox]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .check-row input[type=checkbox]:checked::after {
+    content: '';
+    position: absolute; top: 2px; left: 4px;
+    width: 5px; height: 8px;
+    border: 1.5px solid #0d0f0e;
+    border-top: none; border-left: none;
+    transform: rotate(40deg);
+  }
+
+  .check-label {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    cursor: pointer;
+    transition: color .15s;
+  }
+  .check-row:has(input:checked) .check-label {
+    color: var(--accent);
+    text-decoration: line-through;
+    text-decoration-color: rgba(74,222,154,.4);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+  }
+
+  .footer-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  .footer-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .06em;
+  }
+
+  .footer-text a { color: var(--accent); text-decoration: none; }
+  .footer-text a:hover { color: var(--accent2); }
+
+  /* Animate on load */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  header, .progress-section, .phases { animation: fadeUp .6s ease both; }
+  .progress-section { animation-delay: .1s; }
+  .phases { animation-delay: .2s; }
+
+  .phase { animation: fadeUp .5s ease both; }
+  .phase:nth-child(1) { animation-delay: .25s; }
+  .phase:nth-child(2) { animation-delay: .32s; }
+  .phase:nth-child(3) { animation-delay: .39s; }
+  .phase:nth-child(4) { animation-delay: .46s; }
+
+  @media (max-width: 600px) {
+    .phase-header { grid-template-columns: 1fr auto; }
+    .phase-num { display: none; }
+    .phase-name { font-size: 17px; }
+    .resource { grid-template-columns: 1fr; }
+    .resource-type { width: fit-content; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="label">Learning Roadmap</div>
+    <h1>From Platform Security<br>to <em>AI Specialist</em></h1>
+    <p class="subtitle">A structured 18-month curriculum — 30 minutes a day — going from math foundations to AI security expertise. Built for security engineers who think in systems.</p>
+    <div class="meta-row">
+      <div class="chip">Daily commitment <span>30 min</span></div>
+      <div class="chip">Duration <span>18+ months</span></div>
+      <div class="chip">Cost <span>mostly free</span></div>
+      <div class="chip">Language <span>English</span></div>
+    </div>
+  </header>
+
+  <!-- PROGRESS -->
+  <div class="progress-section">
+    <div class="progress-label">
+      <span>Overall progress</span>
+      <span id="pct">0 / 16 tasks</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="bar"></div>
+    </div>
+  </div>
+
+  <!-- PHASES -->
+  <div class="phases" id="phases"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-text">Roadmap generated with <a href="https://claude.ai" target="_blank">Claude</a> · updated 2025</span>
+      <span class="footer-text">Progress saved locally</span>
+    </div>
+  </footer>
+
+</div><!-- /wrap -->
+
+<script>
+const DATA = [
+  {
+    id: "p1",
+    num: "01",
+    name: "Foundations — Math & Python",
+    timeline: "Months 0–3 · 30 min/day",
+    intro: "As a Platform Security Engineer, you already think in systems and threat surfaces — a massive advantage. Focus on mathematical intuition, not formal proofs. Build the vocabulary that makes everything else click.",
+    goals: ["Linear Algebra", "Calculus (gradient)", "Statistics & Probability", "Python + NumPy"],
+    resources: [
+      { type: "YouTube", cls: "type-yt", name: "3Blue1Brown — Essence of Linear Algebra", desc: "The best visual intuition series for linear algebra. Watch before writing any ML code.", url: "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" },
+      { type: "YouTube", cls: "type-yt", name: "3Blue1Brown — Essence of Calculus", desc: "Derivatives, chain rule, gradients — essential for understanding backprop.", url: "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" },
+      { type: "Course", cls: "type-course", name: "fast.ai — Practical Deep Learning", desc: "Top-down approach: you train real models first, then learn the theory. Extremely efficient.", url: "https://course.fast.ai/" },
+      { type: "Site", cls: "type-site", name: "Khan Academy — Statistics & Probability", desc: "Distributions, Bayes theorem, variance — the foundation for probabilistic models.", url: "https://www.khanacademy.org/math/statistics-probability" },
+      { type: "Book", cls: "type-book", name: "Mathematics for Machine Learning — Deisenroth et al.", desc: "Official free PDF. Covers linear algebra, calculus, and probability for ML in one volume.", url: "https://mml-book.github.io/" },
+    ],
+    checks: ["Complete Essence of Linear Algebra", "Complete Essence of Calculus", "Write 2 Python notebooks using NumPy", "Understand what a gradient is intuitively"]
+  },
+  {
+    id: "p2",
+    num: "02",
+    name: "Core ML — Classic & Deep Learning",
+    timeline: "Months 3–8 · 30 min/day",
+    intro: "This is the 'core' most people skip in a rush to LLMs. Don't skip it. Understanding classical ML gives you a mental model that makes modern AI dramatically easier to debug, audit, and attack.",
+    goals: ["Supervised / Unsupervised learning", "Neural networks", "CNNs, RNNs", "PyTorch basics"],
+    resources: [
+      { type: "Course", cls: "type-course", name: "Andrew Ng — Machine Learning Specialization", desc: "The most famous ML course on the planet. Free to audit on Coursera. Do all 3 courses in sequence.", url: "https://www.coursera.org/specializations/machine-learning-introduction" },
+      { type: "YouTube", cls: "type-yt", name: "Andrej Karpathy — Neural Networks: Zero to Hero", desc: "Karpathy (ex-OpenAI) builds GPT from scratch. The best technical series of 2023–2024.", url: "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ" },
+      { type: "YouTube", cls: "type-yt", name: "Yannic Kilcher — Paper Walkthroughs", desc: "Deep-dives into the most important ML papers. Great for learning to read research.", url: "https://www.youtube.com/@YannicKilcher" },
+      { type: "Book", cls: "type-book", name: "Deep Learning — Goodfellow, Bengio, Courville", desc: "The definitive textbook. Dense but indispensable. Free web version available officially.", url: "https://www.deeplearningbook.org/" },
+      { type: "Site", cls: "type-site", name: "Papers With Code", desc: "Every major paper with open-source code. Permanent reference for the field.", url: "https://paperswithcode.com/" },
+    ],
+    checks: ["Complete Andrew Ng Specialization", "Train a classifier model from scratch", "Fine-tune a CNN on a custom dataset", "Watch Karpathy Zero to Hero in full"]
+  },
+  {
+    id: "p3",
+    num: "03",
+    name: "Modern AI — LLMs, GenAI & Agents",
+    timeline: "Months 8–18 · 30–45 min/day",
+    intro: "This is where your security background starts to become a superpower. Jailbreaks, adversarial prompts, prompt injection, model theft — these are topics only you can investigate with the rigor they deserve.",
+    goals: ["Transformers & self-attention", "LLMs (GPT, Claude, Llama)", "Prompt engineering", "RAG, fine-tuning, agents"],
+    resources: [
+      { type: "YouTube", cls: "type-yt", name: "Karpathy — Let's build GPT from scratch", desc: "The most-watched video for understanding transformers. 2 hours worth a master's degree.", url: "https://www.youtube.com/watch?v=kCc8FmEb1nY" },
+      { type: "Course", cls: "type-course", name: "DeepLearning.AI Short Courses", desc: "1–2h courses each: LangChain, RAG, Fine-tuning, Agents, Evals. Many are free.", url: "https://www.deeplearning.ai/short-courses/" },
+      { type: "Site", cls: "type-site", name: "Hugging Face NLP Course", desc: "From tokenizers to fine-tuning LLMs with the Transformers library. Excellent quality.", url: "https://huggingface.co/learn/nlp-course" },
+      { type: "Site", cls: "type-site", name: "LLM Visualization (bbycroft.net)", desc: "Interactive visualization of how an LLM processes tokens. Essential for intuition.", url: "https://bbycroft.net/llm" },
+      { type: "Book", cls: "type-book", name: "Hands-On Large Language Models — Alammar & Grootendorst", desc: "The most practical LLM book of 2024. Illustrated, with code. Essential reading.", url: "https://www.amazon.com/Hands-Large-Language-Models-Understanding/dp/1098150961" },
+    ],
+    checks: ["Understand transformers and self-attention deeply", "Fine-tune a small LLM on custom data", "Build a working RAG pipeline", "Study one agent framework (LangGraph or AutoGen)"]
+  },
+  {
+    id: "p4",
+    num: "04",
+    name: "AI Security & Specialization",
+    timeline: "Month 18+ · 45 min/day + projects",
+    intro: "Your unique competitive advantage. The intersection of Platform Security and AI is one of the highest-demand, lowest-supply skill sets in the industry. Nobody sees what you will see here.",
+    goals: ["AI Red Teaming", "Adversarial ML", "Model auditing", "AI governance & safety"],
+    resources: [
+      { type: "Site", cls: "type-site", name: "OWASP Top 10 for LLMs", desc: "The most relevant security framework for LLM applications today. Mandatory reading.", url: "https://owasp.org/www-project-top-10-for-large-language-model-applications/" },
+      { type: "Site", cls: "type-site", name: "Anthropic Research", desc: "Papers and posts from Anthropic's safety team: interpretability, alignment, red teaming.", url: "https://www.anthropic.com/research" },
+      { type: "Paper", cls: "type-paper", name: "Universal and Transferable Adversarial Attacks on LLMs (Zou et al.)", desc: "Foundational paper on automated jailbreaks. Your domain directly.", url: "https://arxiv.org/abs/2307.15043" },
+      { type: "Paper", cls: "type-paper", name: "Extracting Training Data from LLMs (Carlini et al.)", desc: "How models leak training data. Critical for privacy compliance and model auditing.", url: "https://arxiv.org/abs/2012.07805" },
+      { type: "Site", cls: "type-site", name: "Trail of Bits Blog", desc: "The gold standard for security research. Increasingly covering AI/ML attack surfaces.", url: "https://blog.trailofbits.com/" },
+    ],
+    checks: ["Read the full OWASP Top 10 LLM", "Red team an LLM you deploy yourself", "Read 3 adversarial ML papers end-to-end", "Contribute to an open-source AI security project"]
+  }
+];
+
+const STORAGE_KEY = 'ai-roadmap-checks-v1';
+
+function loadChecks() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch(e) { return {}; }
+}
+
+function saveChecks(state) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e) {}
+}
+
+let checks = loadChecks();
+
+function updateProgress() {
+  let done = 0, total = 0;
+  DATA.forEach(p => p.checks.forEach((_, i) => {
+    total++;
+    if (checks[p.id + '-' + i]) done++;
+  }));
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('pct').textContent = done + ' / ' + total + ' tasks';
+}
+
+function renderPhases() {
+  const container = document.getElementById('phases');
+  DATA.forEach(phase => {
+    const el = document.createElement('div');
+    el.className = 'phase';
+    el.id = phase.id;
+
+    const goalsHtml = phase.goals.map(g => `<span class="goal-tag">${g}</span>`).join('');
+
+    const resourcesHtml = phase.resources.map(r => `
+      <div class="resource">
+        <span class="resource-type ${r.cls}">${r.type}</span>
+        <div class="resource-info">
+          <div class="resource-name">${r.name}</div>
+          <div class="resource-desc">${r.desc}</div>
+          <a class="resource-link" href="${r.url}" target="_blank" rel="noopener">Open resource</a>
+        </div>
+      </div>
+    `).join('');
+
+    const checksHtml = phase.checks.map((c, i) => {
+      const key = phase.id + '-' + i;
+      const checked = checks[key] ? 'checked' : '';
+      return `
+        <label class="check-row">
+          <input type="checkbox" ${checked} data-phase="${phase.id}" data-idx="${i}">
+          <span class="check-label">${c}</span>
+        </label>
+      `;
+    }).join('');
+
+    el.innerHTML = `
+      <div class="phase-header">
+        <span class="phase-num">${phase.num}</span>
+        <div class="phase-title-group">
+          <div class="phase-name">${phase.name}</div>
+          <div class="phase-timeline">${phase.timeline}</div>
+        </div>
+        <span class="phase-toggle">+</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">${phase.intro}</p>
+
+        <div class="section-head">Skills to develop</div>
+        <div class="goals-row">${goalsHtml}</div>
+
+        <div class="section-head">Resources</div>
+        <div class="resources">${resourcesHtml}</div>
+
+        <div class="section-head">Checklist</div>
+        <div class="checklist">${checksHtml}</div>
+      </div>
+    `;
+
+    el.querySelector('.phase-header').addEventListener('click', () => {
+      el.classList.toggle('open');
+    });
+
+    el.querySelectorAll('input[type=checkbox]').forEach(cb => {
+      cb.addEventListener('change', e => {
+        e.stopPropagation();
+        const key = cb.dataset.phase + '-' + cb.dataset.idx;
+        checks[key] = cb.checked;
+        saveChecks(checks);
+        updateProgress();
+      });
+    });
+
+    container.appendChild(el);
+  });
+}
+
+renderPhases();
+updateProgress();
+
+// Open first phase by default
+document.querySelector('.phase').classList.add('open');
+</script>
+</body>
+</html>
